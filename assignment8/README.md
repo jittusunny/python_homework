@@ -1,25 +1,16 @@
 # Assignment 8: Introduction to Web Scraping
 
-## Task 1 — Durham County Library robots.txt compliance
+## Task 1 — Respectful site selection
 
-The Durham County Library robots.txt file is:
-
-- `User-agent: *`
-- `Disallow: /`
-
-It also disallows `/` for `Yandex` and `YandexBot`. Therefore, automated crawling of the search URL is not permitted. The educational scraper is written but deliberately stops before making a Durham request. No live Durham scraping was performed.
+The Durham County Library website disallows crawling (`User-agent: *`, `Disallow: /`), so it is not scraped. The assignment has been updated to use [Books to Scrape](https://books.toscrape.com/), a demo website built for scraping practice.
 
 ## Task 2 — DOM/selector notes
 
-The repeating search-result container is an `li` with `data-test-id="searchResultItem"` and class `row cp-search-result-item`.
+Each book is in an `article.product_pod` element. The scraper reads the title and link from `h3 a`, price from `.price_color`, availability from `.availability`, and rating from `.star-rating`. The `li.next a` link is followed until there are no more pages.
 
-Useful nested selectors:
+## Tasks 3–4 — Scrape books
 
-- Title: `h3.cp-title`, `h3.cp-title a`, or `.title-content`
-- Author: `a.cp-author-link`, `a.author-link`, `.cp-author-link`, or `.author-link`
-- Format/container: `.manifestation-item-format-info-wrap`, `.manifestation-item-format-call-wrap`, or the containing `div`
-
-Selectors can change, so the program catches missing fields instead of assuming every result has the same structure.
+`get_books.py` visits the paginated catalog and saves each book's title, price, availability, rating, and link to `get_books.csv` and `get_books.json`.
 
 ## Task 5 — Wikipedia robots.txt
 
