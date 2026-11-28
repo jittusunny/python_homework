@@ -10,7 +10,7 @@ Each book is in an `article.product_pod` element. The scraper reads the title an
 
 ## Tasks 3–4 — Scrape books
 
-`get_books.py` visits the paginated catalog and saves each book's title, price, availability, rating, and link to `get_books.csv` and `get_books.json`.
+`get_books.py` visits the paginated catalog, prints a DataFrame, and saves each book's title, price, availability, rating, and link to `get_books.csv` and `get_books.json`. It uses `webdriver_manager` to report the detected Chrome version and Selenium Manager to select the driver; the latter avoids the ChromeDriver startup error previously encountered on this computer.
 
 ## Task 5 — Wikipedia robots.txt
 
