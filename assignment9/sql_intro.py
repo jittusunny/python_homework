@@ -2,6 +2,39 @@
 import sqlite3
 
 
+# Function to create database tables
+def create_tables(conn):
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS publishers (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL UNIQUE
+        );
+
+        CREATE TABLE IF NOT EXISTS magazines (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL UNIQUE,
+            publisher_id INTEGER NOT NULL,
+            FOREIGN KEY (publisher_id) REFERENCES publishers(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS subscribers (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            address TEXT NOT NULL,
+            UNIQUE (name, address)
+        );
+
+        CREATE TABLE IF NOT EXISTS subscriptions (
+            id INTEGER PRIMARY KEY,
+            subscriber_id INTEGER NOT NULL,
+            magazine_id INTEGER NOT NULL,
+            expiration_date TEXT NOT NULL,
+            UNIQUE (subscriber_id, magazine_id, expiration_date),
+            FOREIGN KEY (subscriber_id) REFERENCES subscribers(id),
+            FOREIGN KEY (magazine_id) REFERENCES magazines(id)
+        );
+    """)
+
 # Function to add a publisher
 def add_publisher(conn, name):
     try:
@@ -121,6 +154,8 @@ try:
 
     # Enable foreign key checking (required by assignment)
     conn.execute("PRAGMA foreign_keys = 1")
+    # Create database tables
+    create_tables(conn)
 
     # Add publishers
     publisher1 = add_publisher(conn, "Penguin Random House")
