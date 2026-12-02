@@ -1,0 +1,5 @@
+Task 6 - Challenges
+
+The OWASP page layout changed and redirects to the current OWASP Top Ten site, so I used the 2021 canonical page for the stable ten entries and XPath to identify each A01-A10 link. I kept the selectors focused and deduplicated links so repeated navigation or page elements do not create duplicate vulnerabilities.
+
+The Durham County Library robots.txt disallows crawling, so I did not attempt a live scrape. The assignment now uses Books to Scrape, a demo website created for scraping practice. I used its product-card selectors and followed the next-page link to collect the catalog. The results are saved in CSV and JSON formats.
